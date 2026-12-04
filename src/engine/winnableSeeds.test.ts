@@ -36,13 +36,15 @@ describe("bundled winnable seeds", () => {
 
   // A different listed deal each run, from the option sets the solver wins quickly.
   // `node scripts/find-winnable.ts --verify` checks every listed deal (slow).
+  // The budget matches --verify's: the slowest listed deals take several seconds under
+  // coverage, and longer on a busy CI runner.
   it.each(["klondike:draw=1", "freecell", "tripeaks:wrap=true", "golf:wrap=true:onKing=true"])(
     "really are winnable (%s, a random listed deal)",
     (key) => {
       const seeds = WINNABLE_SEEDS[key]!;
       const seed = seeds[Math.floor(Math.random() * seeds.length)]!;
-      expect(solved(key, seed, 8000), `seed ${seed}`).toBe(true);
+      expect(solved(key, seed, 30_000), `seed ${seed}`).toBe(true);
     },
-    15_000,
+    45_000,
   );
 });
