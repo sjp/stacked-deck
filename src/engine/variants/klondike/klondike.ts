@@ -89,7 +89,7 @@ function canMoveCards(state: GameState, from: PileId, index: number, to: PileId)
     return false;
   }
   const card = source.cards[index];
-  if (card === undefined || !card.faceUp) {
+  if (card?.faceUp !== true) {
     return false;
   }
   const single = index === source.cards.length - 1;

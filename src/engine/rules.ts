@@ -17,7 +17,7 @@ export function isAlternatingRun(cards: readonly Card[], index: number): boolean
   }
   for (let i = index; i < cards.length; i++) {
     const card = cards[i];
-    if (card === undefined || !card.faceUp) {
+    if (card?.faceUp !== true) {
       return false;
     }
     if (i > index && !canStackAlternating(card, cards[i - 1])) {
