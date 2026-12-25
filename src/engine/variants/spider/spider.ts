@@ -67,7 +67,7 @@ export function isSuitedRun(cards: readonly Card[], index: number): boolean {
   for (let i = index; i < cards.length; i++) {
     const card = cards[i];
     const below = cards[i - 1];
-    if (card === undefined || !card.faceUp) {
+    if (card?.faceUp !== true) {
       return false;
     }
     if (
